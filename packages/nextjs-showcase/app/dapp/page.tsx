@@ -212,9 +212,15 @@ export default function DAppPage() {
       
       // 7. Extract the decrypted value
       const decryptedValue = decryptedResults[encryptedHandle];
-      console.log('✅ Decrypted result:', decryptedValue);
+      console.log('✅ Decrypted result:', decryptedValue, 'type:', typeof decryptedValue);
       
-      setResult(decryptedValue);
+      // Convert BigInt to Number if needed
+      const resultNumber = typeof decryptedValue === 'bigint' 
+        ? Number(decryptedValue) 
+        : Number(decryptedValue);
+      
+      console.log('✅ Result as number:', resultNumber);
+      setResult(resultNumber);
 
     } catch (e: any) {
       console.error('❌ Decryption failed:', e);
