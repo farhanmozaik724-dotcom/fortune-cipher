@@ -29,7 +29,7 @@ const CONTRACT_ABI = [
 ];
 
 export default function DAppPage() {
-  const { isConnected, address } = useAccount();
+  const { isConnected, address, connector } = useAccount();
   const { data: walletClient } = useWalletClient();
   
   const [fhevmInstance, setFhevmInstance] = useState<any>(null);
@@ -70,6 +70,11 @@ export default function DAppPage() {
         // Get wallet provider with multiple fallbacks
         let provider = getWalletProvider();
         
+        // Fallback: Use Wagmi connector (for RainbowKit on Vercel)
+        if (!provider && connector) {
+          provider = await connector.getProvider();
+        }
+        
         if (!provider) {
           throw new Error('No wallet provider found');
         }
@@ -92,7 +97,7 @@ export default function DAppPage() {
     };
 
     initFhevm();
-  }, [isConnected, address, walletClient, fhevmInstance]);
+  }, [isConnected, address, walletClient, connector, fhevmInstance]);
 
   // Handle prediction submission
   const handleSubmitPrediction = async () => {
